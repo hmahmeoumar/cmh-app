@@ -1,0 +1,228 @@
+:root {
+  --teal-900: #0f3b45;
+  --teal-700: #1c8b8f;
+  --teal-600: #22a0a3;
+  --navy-900: #1c2b4a;
+  --sand: #f6f2e8;
+  --paper: #fffdf8;
+  --ink: #16263f;
+  --ink-soft: #5c6b7d;
+  --amber: #e3a73b;
+  --green: #2f8f6b;
+  --red: #c1443c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Tajawal", sans-serif;
+  background: radial-gradient(circle at 20% 0%, #1c8b8f 0%, #1c2b4a 55%, #0f1c33 100%);
+  min-height: 100vh;
+}
+
+.cmh-app-wrap {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 12px;
+}
+
+.cmh-phone {
+  width: 100%;
+  max-width: 380px;
+  background: var(--sand);
+  border-radius: 34px;
+  border: 8px solid var(--navy-900);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  position: relative;
+}
+
+@media (max-width: 480px) {
+  .cmh-app-wrap { padding: 0; }
+  .cmh-phone { max-width: 100%; min-height: 100vh; border: none; border-radius: 0; box-shadow: none; }
+}
+
+.cmh-screen {
+  direction: rtl;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+}
+
+.cmh-content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cmh-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--navy-900);
+  color: #fff;
+  padding: 16px 14px;
+}
+.cmh-topbar-right { display: flex; align-items: center; gap: 8px; }
+.cmh-topbar-title { font-family: "Cairo", sans-serif; font-weight: 700; font-size: 15px; }
+.cmh-topbar-sub { font-size: 11.5px; color: #bfd9d3; margin-top: 2px; }
+.cmh-icon-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #fff;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cmh-login { justify-content: flex-start; padding: 28px 20px 22px; gap: 16px; align-items: center; }
+.cmh-login-logo { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.cmh-login-mark { font-family: "Cairo", sans-serif; font-weight: 800; font-size: 30px; color: var(--navy-900); letter-spacing: 2px; }
+.cmh-login-logo-img { width: 132px; height: 132px; object-fit: contain; background: #fff; border-radius: 22px; padding: 8px; box-shadow: 0 6px 18px rgba(28, 43, 74, 0.18); }
+.cmh-login-title { font-family: "Cairo", sans-serif; font-weight: 700; font-size: 16px; margin-top: 2px; color: var(--navy-900); }
+.cmh-login-sub { font-size: 12px; color: var(--ink-soft); margin-top: 0; }
+.cmh-login-card { width: 100%; }
+
+.cmh-card {
+  background: var(--paper);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 6px 18px rgba(11, 61, 58, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cmh-label { font-size: 12.5px; color: var(--ink-soft); font-weight: 500; margin-top: 6px; }
+.cmh-input {
+  border: 1.5px solid #dde4df;
+  border-radius: 12px;
+  padding: 11px 12px;
+  font-size: 14.5px;
+  font-family: "Tajawal", sans-serif;
+  outline: none;
+  background: #fff;
+}
+.cmh-input:focus { border-color: var(--teal-600); }
+.cmh-password-wrap { position: relative; display: flex; align-items: center; }
+.cmh-password-wrap .cmh-input { width: 100%; padding-left: 40px; }
+.cmh-eye-btn { position: absolute; left: 10px; background: none; border: none; color: var(--ink-soft); cursor: pointer; display: flex; }
+.cmh-input-big { font-family: "JetBrains Mono", monospace; font-size: 24px; text-align: center; font-weight: 700; }
+.cmh-error { color: var(--red); font-size: 12.5px; }
+
+.cmh-btn-primary {
+  margin-top: 8px;
+  background: var(--teal-700);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 13px;
+  font-family: "Cairo", sans-serif;
+  font-weight: 700;
+  font-size: 14.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.cmh-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.cmh-btn-secondary {
+  flex: 1;
+  background: #fff;
+  color: var(--teal-900);
+  border: 1.5px solid var(--teal-700);
+  border-radius: 12px;
+  padding: 10px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.cmh-mt { margin-top: 2px; }
+
+.cmh-hint-toggle { background: none; border: none; color: #e7f0ec; font-size: 12px; text-decoration: underline; cursor: pointer; }
+.cmh-hints { background: rgba(255, 255, 255, 0.12); color: #fff; border-radius: 12px; padding: 10px 12px; font-size: 11.5px; line-height: 1.9; width: 100%; box-sizing: border-box; }
+
+.cmh-ticket {
+  position: relative;
+  background: var(--paper);
+  border: 1.5px dashed #c8b98a;
+  border-radius: 10px;
+  padding: 22px 16px 16px;
+  text-align: center;
+  transform: rotate(-1.2deg);
+  box-shadow: 0 10px 22px rgba(11, 61, 58, 0.15);
+}
+.cmh-ticket-notch { position: absolute; top: 50%; width: 20px; height: 20px; background: var(--sand); border-radius: 50%; transform: translateY(-50%); }
+.cmh-ticket-notch-r { right: -10px; }
+.cmh-ticket-notch-l { left: -10px; }
+.cmh-ticket-label { font-size: 10.5px; letter-spacing: 1px; color: var(--ink-soft); text-transform: uppercase; }
+.cmh-ticket-spec { font-family: "Cairo", sans-serif; font-weight: 700; font-size: 15px; margin-top: 4px; color: var(--teal-900); }
+.cmh-ticket-number { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 52px; color: var(--amber); margin: 10px 0; }
+.cmh-ticket-foot { font-size: 11px; color: var(--ink-soft); }
+
+.cmh-search-box { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 12px; padding: 10px 12px; border: 1.5px solid #dde4df; }
+.cmh-search-input { border: none; outline: none; flex: 1; font-family: "Tajawal", sans-serif; font-size: 13.5px; background: transparent; }
+.cmh-results { display: flex; flex-direction: column; gap: 6px; }
+.cmh-result-row { display: flex; align-items: center; justify-content: space-between; background: #fff; border-radius: 10px; padding: 9px 11px; font-size: 13px; border: 1px solid #eaefea; }
+.cmh-result-ticket { font-family: "JetBrains Mono", monospace; color: var(--teal-700); font-weight: 700; }
+.cmh-muted { color: var(--ink-soft); font-size: 12.5px; text-align: center; padding: 10px; }
+
+.cmh-tag-ok { background: #e4f3ec; color: var(--green); font-size: 11px; padding: 3px 8px; border-radius: 20px; font-weight: 700; }
+.cmh-tag-pending { background: #fcefe0; color: var(--amber); font-size: 11px; padding: 3px 8px; border-radius: 20px; font-weight: 700; }
+
+.cmh-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cmh-spec-btn { background: #fff; border: 1.5px solid #dde4df; border-radius: 14px; padding: 14px 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--teal-900); cursor: pointer; }
+.cmh-spec-btn:hover { border-color: var(--teal-600); }
+
+.cmh-alert { display: flex; align-items: flex-start; gap: 10px; border-radius: 14px; padding: 13px; font-size: 13px; }
+.cmh-alert-ok { background: #e4f3ec; color: #1e5c43; }
+.cmh-alert-warn { background: #fcefe0; color: #8a5a12; }
+.cmh-alert-error { background: #fbe7e5; color: #8c2a21; }
+.cmh-alert-title { font-weight: 700; margin-bottom: 2px; }
+
+.cmh-stats-row { display: flex; gap: 10px; }
+.cmh-stat-card { flex: 1; background: var(--teal-900); color: #fff; border-radius: 14px; padding: 14px; text-align: center; }
+.cmh-stat-num { font-family: "JetBrains Mono", monospace; font-size: 26px; font-weight: 700; }
+.cmh-stat-label { font-size: 11.5px; color: #bfd9d3; margin-top: 2px; }
+.cmh-export-row { display: flex; gap: 8px; }
+
+.cmh-table { background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid #eaefea; }
+.cmh-table-head { display: grid; grid-template-columns: 2fr 1fr 1fr; background: var(--sand); font-size: 11.5px; font-weight: 700; color: var(--ink-soft); padding: 9px 12px; }
+.cmh-table-row { width: 100%; display: grid; grid-template-columns: 2fr 1fr 1fr; padding: 11px 12px; font-size: 13px; border-top: 1px solid #f0f2ed; background: none; border-left: none; border-right: none; border-bottom: none; text-align: right; cursor: pointer; font-family: "Tajawal", sans-serif; color: var(--ink); }
+.cmh-table-row:hover { background: #fafbf9; }
+.cmh-subtable { padding: 4px 12px 10px; display: flex; flex-direction: column; gap: 5px; background: #fafbf9; }
+.cmh-sub-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 6px 8px; background: #fff; border-radius: 8px; border: 1px solid #eef1ec; }
+
+.cmh-tabs { display: flex; gap: 6px; background: #fff; border-radius: 12px; padding: 4px; border: 1px solid #eaefea; }
+.cmh-tab { flex: 1; background: none; border: none; padding: 9px; border-radius: 9px; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); cursor: pointer; font-family: "Tajawal", sans-serif; }
+.cmh-tab-active { background: var(--teal-700); color: #fff; }
+
+.cmh-group-title { font-family: "Cairo", sans-serif; font-weight: 700; font-size: 12.5px; color: var(--ink-soft); margin: 4px 0 6px; }
+.cmh-accounts-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+
+.cmh-account-row { display: flex; align-items: center; justify-content: space-between; background: #fff; border-radius: 10px; padding: 10px 12px; border: 1px solid #eaefea; font-size: 12.5px; }
+.cmh-account-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.cmh-small-btn { border: 1px solid #dde4df; background: #fff; border-radius: 8px; padding: 5px 9px; font-size: 11px; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+.cmh-small-btn-danger { color: var(--red); border-color: #f3c9c4; }
+
+.cmh-spinner { text-align: center; padding: 40px 0; color: var(--ink-soft); font-size: 13px; }
+
+.cmh-modal-backdrop { position: absolute; inset: 0; background: rgba(23, 38, 63, 0.55); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
+.cmh-modal { background: #fff; border-radius: 16px; padding: 20px; width: 100%; max-width: 300px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); }
+.cmh-modal-title { font-family: "Cairo", sans-serif; font-weight: 700; font-size: 15px; color: var(--navy-900); }
+.cmh-modal-message { font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
+.cmh-modal-actions { display: flex; gap: 8px; margin-top: 4px; }
+.cmh-modal-actions .cmh-btn-primary, .cmh-modal-actions .cmh-btn-secondary { flex: 1; margin-top: 0; }
